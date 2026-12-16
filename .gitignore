@@ -1,0 +1,15 @@
+# credentials
+kaggle.json
+.kaggle/
+# restricted / third-party data (never commit)
+WESAD/
+*.pkl
+*.zip
+wesad_features.csv
+train.csv
+test.csv
+**/swell*/
+# misc
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
