@@ -1,15 +1,20 @@
-# credentials
+# Credentials and caches
 kaggle.json
 .kaggle/
-# restricted / third-party data (never commit)
-WESAD/
-*.pkl
+.cache/
+__pycache__/
+.ipynb_checkpoints/
+.env
+# Third-party data: do NOT commit
+wesad_data/
+wesad_full.zip
 *.zip
+*.pkl
+S[0-9]*/
 wesad_features.csv
+SWELL_processed/
+swell*/
 train.csv
 test.csv
-**/swell*/
-# misc
-.ipynb_checkpoints/
-__pycache__/
-.DS_Store
+# Local re-run outputs
+*/results_rerun/
