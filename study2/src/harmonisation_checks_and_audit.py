@@ -1,12 +1,8 @@
 """Converted from the Study 2 notebook (the notebook is the reference implementation). Requires user-downloaded WESAD data; no data are shipped with this repository."""
 import numpy as np, pandas as pd
-import glob, kagglehub
-# Re-use earlier SWELL folder if it is still in this session, otherwise download from Kaggle.
-if glob.glob('./SWELL_processed/**/train.csv', recursive=True):
-    SWELL_ROOT = './SWELL_processed'
-else:
-    SWELL_ROOT = kagglehub.dataset_download('qiriro/swell-heart-rate-variability-hrv')
-print('SWELL root:', SWELL_ROOT); print(glob.glob(f'{SWELL_ROOT}/**/*.csv', recursive=True))
+import kagglehub
+SWELL_ROOT = kagglehub.dataset_download('qiriro/swell-heart-rate-variability-hrv')
+print('SWELL root:', SWELL_ROOT)
 
 # ---------- Map SWELL's 'no stress' condition ----------
 FEATS = ['mean_hr','hrv_rmssd','hrv_sdnn','hrv_pnn50','hrv_lf','hrv_hf','hrv_lf_hf']
@@ -14,7 +10,7 @@ MAP = {'HR':'mean_hr','RMSSD':'hrv_rmssd','SDRR':'hrv_sdnn','pNN50':'hrv_pnn50',
 tr = glob.glob(f'{SWELL_ROOT}/**/train.csv', recursive=True)[0]; te = glob.glob(f'{SWELL_ROOT}/**/test.csv', recursive=True)[0]
 raw = pd.concat([pd.read_csv(tr), pd.read_csv(te)], ignore_index=True); raw.columns = raw.columns.str.strip()
 cond = raw['condition'].astype(str).str.lower().str.strip()
-print('SWELL condition values in the file:'); print(cond.value_counts(dropna=False))        # <-- paste this output to me
+print('SWELL condition values in the file:'); print(cond.value_counts(dropna=False))
 NEUTRAL = {'no stress','neutral','nostress','no_stress'}; STRESS = {'interruption','time pressure','time_pressure'}
 lab = cond.map(lambda c: 0 if c in NEUTRAL else (1 if c in STRESS else np.nan))
 assert lab.notna().all(), f'Unmapped SWELL conditions: {sorted(set(cond[lab.isna()]))}  -> add them to NEUTRAL or STRESS above'
@@ -27,7 +23,7 @@ sw = sw.dropna(subset=FEATS).reset_index(drop=True)
 we = pd.read_csv('wesad_features.csv').dropna(subset=FEATS).reset_index(drop=True)
 print('\nWESAD', we.shape, we.label.value_counts().to_dict(), '| subjects', we.subject.nunique())
 print('SWELL', sw.shape, sw.label.value_counts().to_dict(), '| subjects', sw.subject.nunique())
-assert sw.label.nunique() == 2, 'SWELL still has a single class - stop and send me the output above'
+assert sw.label.nunique() == 2, 'SWELL still has a single class'
 
 from scipy.stats import ks_2samp
 swk = sw.sample(min(len(sw),20000), random_state=0)
