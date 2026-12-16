@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "SHAP-SAF: code and results for a controlled multi-seed evaluation of SHAP attribution shift as a simulator-artefact diagnostic"
+version: "1.0.0"
+date-released: "2026-12-17"   # update to the actual release date
+license: MIT
+authors:
+  - family-names: Jayamaha
+    given-names: Dulakshi Maheshika
+    orcid: "https://orcid.org/0009-0005-9297-2628"
+repository-code: "https://github.com/USERNAME/SHAP-SAF"   # replace USERNAME
+keywords:
+  - SHAP
+  - explainable AI
+  - sim-to-real gap
+  - synthetic data
+  - physiological stress
+  - simulation artefacts
+# After acceptance, add a preferred-citation block for the journal article.
