@@ -1,6 +1,5 @@
 # Versions used for the reported runs: Google Colab (CPU), December 2026.
 # shap and xgboost are pinned to the versions printed by the notebook; the others are minimum versions.
-# Tip: run `pip freeze | grep -i -E "numpy|pandas|scipy|scikit-learn|matplotlib"` in the Colab session used for the paper and pin them here.
 numpy>=1.26
 pandas>=2.0
 scipy>=1.11
