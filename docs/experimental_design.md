@@ -40,3 +40,6 @@ performance `PM (1 - |s - s*|/(1 - s*))`, noise SD 0.05; respiration `15 + 8 s`,
 - Exact TreeSHAP via XGBoost `pred_contribs` (identical to `shap.TreeExplainer`); 5,000 observations per evaluation set; mean |SHAP| over observations and classes.
 - Shift = MAS(R-test) - MAS(S-test). Rule: artefact if shift < -delta, fully transferable if |shift| <= delta/2, else partially transferable (delta = 0.005 primary).
 - Curve distance (High class): RMS difference of ten-bin mean-SHAP curves (decile bins of S-test values) divided by mean |SHAP| of the feature on S-test.
+
+## Design labels (ground truth)
+Partially transferable: hr, hrv_rmssd, eda_level, eda_slope, pupil (pupil only because A4 narrows its baseline distribution in S). Simulator artefact: eda_peak, rt, perf_score. Fully transferable: rr (the only feature with an identical generating process in S and R). The trivial all-partial rule therefore scores 5/9 = 55.6%.
