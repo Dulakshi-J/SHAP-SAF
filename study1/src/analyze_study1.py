@@ -16,11 +16,16 @@ print('\n=== TABLE B. SHAP shift, original simulator (all four artefacts) vs NUL
 def ci(x): h=stats.t.ppf(.975,len(x)-1)*x.std()/np.sqrt(len(x)); return f'[{x.mean()-h:.3f}, {x.mean()+h:.3f}]'
 A = D[D.config=='all'].pivot(index='seed',columns='feature',values='shift')[FEATS]
 N0= D[D.config=='control'].pivot(index='seed',columns='feature',values='shift')[FEATS]
+def holm(p):
+    p=np.asarray(p,float); o=np.argsort(p); m=len(p); adj=np.ones(m); run=0.0
+    for r,i in enumerate(o): run=max(run,(m-r)*p[i]); adj[i]=min(1.0,run)
+    return adj
 tb = pd.DataFrame({'GT':pd.Series(GT),'shift_all':A.mean(),'CI95_all':[ci(A[f]) for f in FEATS],'%seeds_shift<0':(A<0).mean()*100,
                    'shift_null':N0.mean(),'CI95_null':[ci(N0[f]) for f in FEATS],
                    'paired_diff':(A-N0).mean(),
-                   'p_paired_t':[stats.ttest_rel(A[f],N0[f]).pvalue if A[f].std()>0 else np.nan for f in FEATS],
+                   'p_paired_t':[stats.ttest_rel(A[f],N0[f]).pvalue if (A[f]-N0[f]).std()>0 and A[f].std()>0 else 1.0 for f in FEATS],  # constant feature (eda_peak in S) -> p = 1 by convention
                    'p_wilcoxon':[stats.wilcoxon(A[f],N0[f]).pvalue if (A[f]-N0[f]).abs().sum()>0 else np.nan for f in FEATS]})
+tb['p_holm']=holm(tb['p_paired_t'].values)   # Holm correction across the nine features (Table 4)
 print(tb.round(4).to_string())
 
 print('\n=== TABLE C. Ablation: mean shift per feature, one artefact at a time ===')
@@ -34,7 +39,7 @@ res = {}
 for dlt in [.001,.005,.01,.02,.05,.1]:
     acc = [(np.array([cl(A.loc[s,f],dlt)==GT[f] for f in FEATS])).mean() for s in A.index]
     flag = {f:np.mean([cl(A.loc[s,f],dlt)=='A' for s in A.index]) for f in ['eda_peak','rt','perf_score']}
-    res[dlt]=dict(acc_mean=np.mean(acc),acc_sd=np.std(acc),acc_min=np.min(acc),acc_max=np.max(acc),
+    res[dlt]=dict(acc_mean=np.mean(acc),acc_sd=np.std(acc,ddof=1),acc_min=np.min(acc),acc_max=np.max(acc),
                   **{f'artefact_recall_{k}':v for k,v in flag.items()})
 tD = pd.DataFrame(res).T.round(3); print(tD.to_string()); tD.to_csv('tableD_rule_accuracy.csv')
 print('\nNull-calibrated detection (flag artefact if shift < 2.5th percentile of the NULL shifts):')
