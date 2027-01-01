@@ -18,3 +18,5 @@ A classifier trained on WESAD (15 subjects, 865 sixty-second windows) was audite
 - `results/`: aggregate outputs only (`study2_distribution_check.csv`, `study2_raw.csv`, `study2_zscored.csv`, `study2_audit.png`).
 
 Data are not included; see `docs/data_provenance.md`.
+
+**Status:** exploratory and unsuccessful. Study 2 is not part of the primary evaluation: no number from it appears in Tables 1-6 or Figures 1-2 of the manuscript; it is reported only as a short discussion paragraph (a failed precondition for applying SHAP-SAF across these two datasets).
