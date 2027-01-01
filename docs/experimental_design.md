@@ -22,7 +22,7 @@ Full description: Section 4 of the paper. Summary of what the code implements (`
 | curvature k | N(0.8, 0.2^2) |
 | maximum performance | N(0.85, 0.1^2) |
 
-Signals: HR sigmoid response, noise SD 3; RMSSD `HRV0 (1 - 0.6 s^0.8)`, noise SD 5; EDA `EDA0 (1 + 2.5 s)`, noise SD 0.1; reaction time `RT0 (1 + k (s - s*)^2)`, noise SD 20;
+Signals: HR sigmoid response, noise SD 3; RMSSD `HRV0 (1 - 0.6 s^0.8)`, noise SD 5; EDA `max(0.1, EDA0 (1 + 2.5 s) + noise)`, noise SD 0.1; reaction time `RT0 (1 + k (s - s*)^2)`, noise SD 20;
 performance `PM (1 - |s - s*|/(1 - s*))`, noise SD 0.05; respiration `15 + 8 s`, noise SD 1.5; pupil `PU0 + 1.5 s`, noise SD 0.1.
 
 ## Artefacts (flags in `gen(rng, smooth, linear, nostartle, homog)`)
