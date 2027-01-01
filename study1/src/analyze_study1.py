@@ -2,7 +2,7 @@
 import argparse, os, numpy as np, pandas as pd
 from scipy import stats
 FEATS = ['hr','hrv_rmssd','eda_level','eda_slope','eda_peak','rr','rt','pupil','perf_score']
-GT = dict(hr='P', hrv_rmssd='P', eda_level='P', eda_slope='P', eda_peak='A', rr='F', rt='A', pupil='F', perf_score='A')  # P partial, A artefact, F full
+GT = dict(hr='P', hrv_rmssd='P', eda_level='P', eda_slope='P', eda_peak='A', rr='F', rt='A', pupil='P', perf_score='A')  # P partial, A artefact, F full
 CONFIGS = {k: None for k in ['control','A1','A2','A3','A4','all']}
 ap = argparse.ArgumentParser(); ap.add_argument('--results', default='../results'); os.chdir(ap.parse_args().results)
 OUT_CSV, PERF_CSV = 'study1_results.csv', 'study1_perf.csv'
