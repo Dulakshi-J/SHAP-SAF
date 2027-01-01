@@ -7,7 +7,7 @@ plt.rcParams.update({'font.family': 'Liberation Sans' if any('Liberation Sans' i
                      'font.size': 8, 'axes.labelsize': 9, 'xtick.labelsize': 8, 'ytick.labelsize': 8, 'legend.fontsize': 8})
 D = pd.read_csv(os.path.join(res, 'study1_results.csv'))
 FE = ['hr','hrv_rmssd','eda_level','eda_slope','eda_peak','rr','rt','pupil','perf_score']
-GT = dict(hr='P', hrv_rmssd='P', eda_level='P', eda_slope='P', eda_peak='A', rr='F', rt='A', pupil='F', perf_score='A')
+GT = dict(hr='P', hrv_rmssd='P', eda_level='P', eda_slope='P', eda_peak='A', rr='F', rt='A', pupil='P', perf_score='A')
 CF = ['control','A1','A2','A3','A4','all']
 A = D[D.config=='all'].pivot(index='seed', columns='feature', values='shift')[FE]; N0 = D[D.config=='control'].pivot(index='seed', columns='feature', values='shift')[FE]
 fig, ax = plt.subplots(figsize=(7.2, 4.4), dpi=300); pos = np.arange(len(FE)); w = .38
